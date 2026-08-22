@@ -1,0 +1,201 @@
+// Navbar — sticky top navigation. Sits at the top of every page.
+// Contains: brand mark, primary links, theme toggle, "Let's talk" CTA.
+// Collapses to a compact mobile menu below the w7 breakpoint (728px).
+
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import Button from "../primitives/Button";
+import useThemeToggle from "../../hooks/useThemeToggle";
+
+// True for /projects/[slug] when /projects is the nav target.
+function isActive(asPath, href) {
+  if (!asPath) return false;
+  if (href === "/") return asPath === "/";
+  return asPath === href || asPath.startsWith(href + "/");
+}
+
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/lab", label: "Lab" },
+  { href: "/writing", label: "Writing" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+function SunIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+function MoonIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
+export default function Navbar() {
+  const router = useRouter();
+  const { theme, toggle, hydrated } = useThemeToggle();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Indicator color: white on dark, near-black on light.
+  const indicatorColor = theme === "light" ? "#0a0a0a" : "#ededed";
+
+  // Subtle border fade-in once the user scrolls past the top.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the mobile menu when resizing back up.
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 728 && open) setOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [open]);
+
+  return (
+    <header
+      className={[
+        "sticky top-0 z-50 w-full",
+        "backdrop-blur-md",
+        "border-b transition-colors duration-200",
+        scrolled
+          ? "border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-base)_85%,transparent)]"
+          : "border-transparent bg-transparent",
+      ].join(" ")}
+    >
+      <div className="mx-auto flex h-[60px] w-full max-w-[1200px] items-center justify-between px-6 w7:px-10 w9:px-14">
+        {/* Brand */}
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Home">
+          <span className="relative inline-flex h-2.5 w-2.5">
+            <span className="absolute inset-0 rounded-full bg-[var(--accent)] accent-pulse" />
+            <span className="absolute inset-0 rounded-full bg-[var(--accent)]" />
+          </span>
+          <span className="mono text-[12px] uppercase tracking-[0.22em] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+            akinola<span className="text-[var(--text-muted)]">.dev</span>
+          </span>
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden w7:flex items-center gap-1" aria-label="Primary">
+          {LINKS.map((l) => {
+            const active = isActive(router.asPath, l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={[
+                  "relative rounded-md px-3 py-1.5 text-[14px] transition-colors",
+                  active
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+                ].join(" ")}
+              >
+                {l.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2 -bottom-[6px] h-[2px] rounded-full"
+                    style={{ backgroundColor: indicatorColor }}
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right side */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            {hydrated ? (theme === "dark" ? <SunIcon /> : <MoonIcon />) : <SunIcon />}
+          </button>
+          <span className="hidden w7:inline-flex">
+            <Button href="/contact" size="sm" variant="primary">
+              Let&apos;s talk
+            </Button>
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="inline-flex w7:hidden h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-muted)]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              {open ? (
+                <>
+                  <path d="M6 6l12 12" />
+                  <path d="M18 6L6 18" />
+                </>
+              ) : (
+                <>
+                  <path d="M3 6h18" />
+                  <path d="M3 12h18" />
+                  <path d="M3 18h18" />
+                </>
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile dropdown */}
+      {open && (
+        <div className="w7:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-base)]">
+          <nav className="mx-auto flex max-w-[1200px] flex-col gap-1 px-6 py-3" aria-label="Primary mobile">
+            {LINKS.map((l) => {
+              const active = isActive(router.asPath, l.href);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={[
+                    "flex items-center justify-between rounded-md px-3 py-2 text-[15px] transition-colors",
+                    active
+                      ? "bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+                      : "text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]",
+                  ].join(" ")}
+                >
+                  <span>{l.label}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="block h-[2px] w-3 rounded-full"
+                      style={{ backgroundColor: indicatorColor }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+            <div className="pt-2">
+              <Button href="/contact" size="sm" variant="primary" className="w-full">
+                Let&apos;s talk
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
