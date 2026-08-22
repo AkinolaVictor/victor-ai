@@ -7,3 +7,5 @@ Lets start to build page by page
 
 Read through the claude.md file and follow through with the necessary references, and build the project page now.
 Ensure to keep a consistent design
+
+more
