@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this dev repository.
 
 ## What this repo is
 Pages currently present: `index.js` (stub "Home page"), `about.js` (empty), `api/hello.js` (placeholder). No tests, no Cursor/Copilot rules.

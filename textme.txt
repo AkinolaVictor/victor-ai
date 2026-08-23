@@ -8,9 +8,8 @@ Lets start to build page by page
 Read through the claude.md file and follow through with the necessary references, and build the project page now.
 Ensure to keep a consistent design
 
-mored
+added
 
-https://ollama.com/connect?name=DESKTOP-NHPKSKT&key=c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUtCd2ovWW9vWHQwTk1HRm5rNkdRRWRKbGNPTGxldGI4enB5NVo1OGtraUE
 
 
 

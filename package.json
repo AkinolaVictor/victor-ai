@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "cld": "ollama launch claude",
+    "opc": "ollama launch opencode",
     "dev2": "npx next dev --webpack",
     "dev3": "next dev -p 3035",
     "build": "next build",
