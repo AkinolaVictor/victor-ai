@@ -39,15 +39,41 @@ function MoonIcon() {
     </svg>
   );
 }
+// Monitor icon — represents "system theme" mode (follows OS preference).
+function MonitorIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8" />
+      <path d="M12 16v4" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
   const router = useRouter();
-  const { theme, toggle, hydrated } = useThemeToggle();
+  const { mode, theme, cycle, hydrated } = useThemeToggle();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // Indicator color: white on dark, near-black on light.
   const indicatorColor = theme === "light" ? "#0a0a0a" : "#ededed";
+
+  // Icon reflects the user's chosen mode (the *setting*, not the resolved paint).
+  // Until hydrated, default the icon to the moon — that matches the dark default
+  // and avoids a flash of the wrong glyph during the first paint.
+  const ModeIcon = hydrated
+    ? mode === "dark" ? MoonIcon : mode === "light" ? SunIcon : MonitorIcon
+    : MoonIcon;
+
+  // aria-label describes what clicking will switch to next, so screen-reader
+  // users get the same affordance as sighted users.
+  // Cycle is dark → light → system → dark.
+  const nextMode = mode === "dark" ? "light" : mode === "light" ? "system" : "dark";
+  const nextLabel = nextMode === "system" ? "system theme" : `${nextMode} mode`;
+  const themeLabel = hydrated
+    ? `Theme: ${mode === "system" ? "system" : mode}. Click to switch to ${nextLabel}.`
+    : "Toggle theme";
 
   // Subtle border fade-in once the user scrolls past the top.
   useEffect(() => {
@@ -122,11 +148,12 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={toggle}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={cycle}
+            aria-label={themeLabel}
+            title={themeLabel}
             className="theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
           >
-            {hydrated ? (theme === "dark" ? <SunIcon /> : <MoonIcon />) : <SunIcon />}
+            <ModeIcon />
           </button>
           <span className="hidden w7:inline-flex">
             <Button href="/contact" size="sm" variant="primary">
