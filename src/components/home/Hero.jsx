@@ -150,6 +150,25 @@ export default function Hero() {
           {/* Right — viz + meta */}
           <div className="w9:col-span-5 flex flex-col gap-5">
             <HeroSystemViz />
+
+            {/* Personal avatar — small circular badge above the meta terminal.
+                Acts as a quiet identity anchor on the home page without
+                competing with the system viz. */}
+            <div className="flex items-center gap-3">
+              <img
+                src="/me.jpg"
+                alt="Akinola Victor"
+                width={80}
+                height={80}
+                loading="eager"
+                decoding="async"
+                className="h-12 w-12 w9:h-20 w9:w-20 shrink-0 rounded-full border border-[var(--border-subtle)] object-cover"
+              />
+              <p className="mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
+                Akinola Victor · AI Engineer
+              </p>
+            </div>
+
             <div className="hidden w9:block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
               <p className="mono mb-2 text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]/80">
                 /workspace/ai-engineering

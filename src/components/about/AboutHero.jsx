@@ -83,8 +83,22 @@ export default function AboutHero() {
             </p>
           </div>
 
-          {/* Right — mono meta terminal */}
-          <div className="w9:col-span-5 w9:pt-12">
+          {/* Right — portrait + mono meta terminal */}
+          <div className="w9:col-span-5 flex flex-col gap-5 w9:pt-12">
+            {/* Portrait — square crop, ~220px on desktop, ~200px below w9.
+                Subtle accent ring on hover ties it to the rest of the site. */}
+            <div className="relative aspect-square w-[200px] w9:w-[220px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] ring-1 ring-[var(--accent)]/0 transition-all duration-300 hover:ring-[var(--accent)]/40">
+              <img
+                src="/me.jpg"
+                alt="Portrait of Akinola Victor"
+                width={440}
+                height={440}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
             <div
               ref={metaRef}
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4"

@@ -8,6 +8,7 @@ import gsap from "gsap";
 import Container from "../primitives/Container";
 import Button from "../primitives/Button";
 import Pill from "../primitives/Pill";
+import Portrait from "../primitives/Portrait";
 import { CATEGORIES } from "../../data/projects";
 
 const STATUS_STYLES = {
@@ -112,6 +113,8 @@ export default function ProjectHero({ project }) {
                 {status.label}
               </span>
               <span className="text-[var(--text-muted)]/70">/ {project.year}</span>
+              <span className="text-[var(--text-muted)]/60">/</span>
+              <Portrait />
             </p>
 
             <h1

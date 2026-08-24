@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Container from "../primitives/Container";
 import Pill from "../primitives/Pill";
+import Portrait from "../primitives/Portrait";
 import { CATEGORIES } from "../../data/writing";
 
 function ArticleCover({ article }) {
@@ -108,6 +109,8 @@ export default function ArticleHero({ article }) {
               <span>{article.readTime}</span>
               <span className="text-[var(--text-muted)]/60">/</span>
               <span>{article.date}</span>
+              <span className="text-[var(--text-muted)]/60">/</span>
+              <Portrait />
             </p>
 
             <h1
