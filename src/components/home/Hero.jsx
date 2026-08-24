@@ -93,7 +93,7 @@ export default function Hero() {
             </h1>
 
             <p className="max-w-[58ch] text-[17px] w8:text-[18px] leading-[1.65] text-[var(--text-muted)]">
-              I build <span className="text-[var(--text-primary)]">intelligent applications</span> and{" "}
+              I build <span className="text-[var(--text-primary)]">intelligent applications, </span> <span className="text-[var(--text-primary)]">advanced systems</span> and{" "}
               <span className="text-[var(--text-primary)]">AI-powered workflows</span> that turn complex ideas into
               useful products.
             </p>
@@ -110,7 +110,7 @@ export default function Hero() {
               </span>
               <span data-hero-cta>
                 <Button
-                  href="https://github.com/"
+                  href="https://github.com/AkinolaVictor"
                   external
                   size="lg"
                   variant="ghost"

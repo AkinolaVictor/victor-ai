@@ -4,7 +4,7 @@ import Container from "../primitives/Container";
 
 const SOCIALS = [
   {
-    href: "https://github.com/",
+    href: "https://github.com/AkinolaVictor",
     label: "GitHub",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -13,7 +13,7 @@ const SOCIALS = [
     ),
   },
   {
-    href: "https://linkedin.com/",
+    href: "https://www.linkedin.com/in/victoral/",
     label: "LinkedIn",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -22,7 +22,7 @@ const SOCIALS = [
     ),
   },
   {
-    href: "mailto:hello@akinola.dev",
+    href: "mailto:akinolavictor50@gmail.com",
     label: "Email",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,7 +43,7 @@ export default function Footer() {
             © {year} Akinola Victor
           </span>
           <span className="hairline hidden w7:block w-12" />
-          <span className="mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)]/70">
+          <span className="mono text-[11px] uppercase hidden tracking-[0.22em] text-[var(--text-muted)]/70">
             Built with Next · React · GSAP
           </span>
         </div>

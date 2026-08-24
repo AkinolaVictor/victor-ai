@@ -1,12 +1,13 @@
 // FeaturedProjects — section 03 / OUTPUTS.
-// 8 fictional projects in a varied 12-column bento grid.
+// The 5 most recent projects in a varied 12-column bento grid.
+// Older work is one click away via the "View all projects" link.
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Container from "../primitives/Container";
 import SectionHeader from "../primitives/SectionHeader";
 import ProjectCard from "./ProjectCard";
-import { PROJECTS } from "./projectData";
+import { FEATURED_PROJECTS } from "./projectData";
 
 export default function FeaturedProjects() {
   const gridRef = useRef(null);
@@ -40,14 +41,14 @@ export default function FeaturedProjects() {
           index="03"
           label="OUTPUTS"
           title={<span id="featured-projects-title">Featured projects.</span>}
-          lead="A sample of systems I've designed and built end-to-end — research, retrieval, agents, evaluation, and developer experience."
+          lead="A selection of recent systems I've designed and built end-to-end — research, retrieval, agents, evaluation, and developer experience."
         />
 
         <div
           ref={gridRef}
           className="grid grid-cols-1 w6:grid-cols-2 w9:grid-cols-12 gap-4 w9:gap-5"
         >
-          {PROJECTS.map((p) => (
+          {FEATURED_PROJECTS.map((p) => (
             <div data-project-card key={p.slug} className={p.span}>
               <ProjectCard project={p} />
             </div>

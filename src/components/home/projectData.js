@@ -1,5 +1,6 @@
 // Project data — 8 fictional AI projects. Layout variants drive the bento grid spans.
 // Each cover is rendered procedurally from the project tags (no stock imagery).
+// Order is most-recent first; `featured` flag marks the 5 highlighted on the homepage.
 
 export const PROJECTS = [
   {
@@ -45,6 +46,7 @@ export const PROJECTS = [
     variant: "wide",
     span: "w9:col-span-8",
     accent: "#7cf6c0",
+    featured: true,
   },
   {
     slug: "helix-automation",
@@ -56,6 +58,7 @@ export const PROJECTS = [
     variant: "compact",
     span: "w9:col-span-4",
     accent: "#7cf6c0",
+    featured: true,
   },
   {
     slug: "quiver-eval",
@@ -67,6 +70,7 @@ export const PROJECTS = [
     variant: "feature",
     span: "w9:col-span-5",
     accent: "#a3f5d5",
+    featured: true,
   },
   {
     slug: "lumen-local",
@@ -78,6 +82,7 @@ export const PROJECTS = [
     variant: "compact",
     span: "w9:col-span-7",
     accent: "#7cf6c0",
+    featured: true,
   },
   {
     slug: "nimbus-productivity",
@@ -89,5 +94,9 @@ export const PROJECTS = [
     variant: "wide",
     span: "w9:col-span-12",
     accent: "#7cf6c0",
+    featured: true,
   },
 ];
+
+// The 5 most recent projects to feature on the homepage.
+export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);

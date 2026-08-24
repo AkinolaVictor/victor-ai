@@ -2,7 +2,9 @@
 // systems, testing ideas, and learning through building.
 //
 // Composes PageShell + LabHero + FeaturedExperiment + ExperimentGrid + LabManifesto.
-// Filter state (category) lives here; ExperimentGrid re-derives the visible list.
+// Filter state (category + search query) lives here; ExperimentGrid re-derives the visible list.
+// Search takes priority when active: typing in the search box overrides the category filter
+// and matches against title, ID (EXP-NNN), and tags.
 
 import Head from "next/head";
 import { useMemo, useState } from "react";
@@ -21,6 +23,7 @@ import {
 
 export default function LabPage() {
   const [active, setActive] = useState("all");
+  const [query, setQuery] = useState("");
 
   const counts = useMemo(() => {
     const byCategory = { all: EXPERIMENTS.length };
@@ -48,6 +51,24 @@ export default function LabPage() {
     [active, featured.id],
   );
 
+  // Search takes priority: when a query is present we ignore the category filter
+  // and match against title / id / tags only.
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return filtered;
+    return filtered.filter((e) => {
+      const haystack = [
+        e.title,
+        e.id,
+        ...(e.tech ?? []),
+        e.category,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [filtered, query]);
+
   return (
     <>
       <Head>
@@ -59,16 +80,19 @@ export default function LabPage() {
       </Head>
 
       <PageShell>
-        <LabHero
+        <LabHero counts={counts} />
+
+        <FeaturedExperiment experiment={featured} />
+
+        <ExperimentGrid
+          experiments={visible}
           active={active}
           onChange={setActive}
           counts={counts}
           statusCounts={statusCounts}
+          query={query}
+          onQueryChange={setQuery}
         />
-
-        <FeaturedExperiment experiment={featured} />
-
-        <ExperimentGrid experiments={filtered} />
 
         <LabManifesto />
       </PageShell>

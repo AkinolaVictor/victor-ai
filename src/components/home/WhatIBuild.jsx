@@ -1,5 +1,5 @@
 // WhatIBuild — section 02 / FOCUS.
-// Four interactive cards describing the kinds of systems Akinola builds.
+// Six interactive cards describing the kinds of systems Akinola builds.
 // Includes a subtle hover-tilt micro-interaction via CSS perspective + transform.
 
 import { useEffect, useRef } from "react";
@@ -31,6 +31,18 @@ const ITEMS = [
     description:
       "Tools that change how developers build — pair programmers, evaluators, and ship-fast workflows.",
     glyph: "dev",
+  },
+  {
+    title: "Business Tools",
+    description:
+      "Internal AI tools that streamline operations — dashboards, copilots, and decision-support systems.",
+    glyph: "biz",
+  },
+  {
+    title: "Marketing Systems",
+    description:
+      "AI-powered content, copy, and campaign systems that turn brand voice into compounding output.",
+    glyph: "mkt",
   },
 ];
 
@@ -76,6 +88,28 @@ function Glyph({ kind }) {
           <path d="m12 9-7 7 7 7" />
           <path d="m20 9 7 7-7 7" />
           <path d="m18 7-4 18" />
+        </svg>
+      );
+    case "biz":
+      return (
+        <svg viewBox="0 0 32 32" className={common} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="9" width="24" height="18" rx="2" />
+          <path d="M4 14h24" />
+          <path d="M10 19h3" />
+          <path d="M16 19h6" />
+          <path d="M10 23h3" />
+          <path d="M16 23h6" />
+          <path d="M12 9V5h8v4" />
+        </svg>
+      );
+    case "mkt":
+      return (
+        <svg viewBox="0 0 32 32" className={common} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 11h14" />
+          <path d="M5 16h10" />
+          <path d="M5 21h7" />
+          <path d="M22 9v14" />
+          <path d="M22 23l5-7-5-7" />
         </svg>
       );
     default:
@@ -130,12 +164,12 @@ export default function WhatIBuild() {
           index="02"
           label="FOCUS"
           title={<span id="what-i-build-title">What I build.</span>}
-          lead="Four kinds of systems I keep returning to — each one a different shape of the same underlying craft."
+          lead="Six kinds of systems I keep returning to — each one a different shape of the same underlying craft."
         />
 
         <div
           ref={gridRef}
-          className="grid grid-cols-1 w6:grid-cols-2 gap-4 w9:gap-5"
+          className="grid grid-cols-1 w6:grid-cols-2 w9:grid-cols-3 gap-4 w9:gap-5"
         >
           {ITEMS.map((item, i) => (
             <article

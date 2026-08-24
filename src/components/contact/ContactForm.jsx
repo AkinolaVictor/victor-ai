@@ -1,10 +1,10 @@
 // ContactForm — right column of the contact band.
 // Premium accessible form: Name, Email, project type, Message, Send.
-// Validation is local + native HTML5; submission posts to FORM_ENDPOINT.
-// When FORM_ENDPOINT is empty the form simulates a success state so the UX
-// stays testable without a backend.
+// Client-side validation mirrors the server; on submit the form POSTs to
+// FORM_ENDPOINT (/api/contact) which delivers two emails via Resend.
 
 import { useEffect, useRef, useState } from "react";
+import axios from "axios";
 import gsap from "gsap";
 import { PROJECT_TYPES, FORM_ENDPOINT } from "../../data/contact";
 
@@ -17,6 +17,7 @@ export default function ContactForm() {
   const [values, setValues] = useState(INITIAL);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [serverError, setServerError] = useState(null);
   const [touched, setTouched] = useState({});
 
   useEffect(() => {
@@ -82,18 +83,14 @@ export default function ContactForm() {
     if (Object.keys(next).length) return;
 
     setStatus("sending");
+    setServerError(null);
     try {
-      if (FORM_ENDPOINT) {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(values),
-        });
-        if (!res.ok) throw new Error("send_failed");
-      } else {
-        // No backend wired — simulate a brief send so the success UI is testable.
-        await new Promise((r) => setTimeout(r, 700));
-      }
+      // axios auto-stringifies JSON, sets Content-Type, and throws on non-2xx.
+      const { data } = await axios.post(FORM_ENDPOINT, values, {
+        headers: { Accept: "application/json" },
+        timeout: 15000,
+      });
+
       setStatus("sent");
       // Brief success animation, then reset the form.
       if (successRef.current) {
@@ -104,8 +101,25 @@ export default function ContactForm() {
           ease: "power2.out",
         });
       }
-    } catch {
+      // data.autoReplyDelivered is available if you want to surface it later.
+      void data;
+    } catch (e) {
       setStatus("error");
+      // axios attaches the parsed response payload to error.response.data.
+      const payload = e?.response?.data;
+      if (payload?.fields) {
+        // Server-side validation errors — surface them per field.
+        setErrors(payload.fields);
+        setTouched({ name: true, email: true, type: true, message: true });
+      }
+      const msg =
+        payload?.error ||
+        (e?.code === "ECONNABORTED"
+          ? "Request timed out. Check your connection and try again."
+          : e?.response
+          ? `Send failed (${e.response.status}). Try again or email directly.`
+          : "Couldn't reach the server. Check your connection or email me directly.");
+      setServerError(msg);
     }
   }
 
@@ -114,6 +128,7 @@ export default function ContactForm() {
     setErrors({});
     setTouched({});
     setStatus("idle");
+    setServerError(null);
   }
 
   return (
@@ -134,10 +149,10 @@ export default function ContactForm() {
             Your message landed. Expect a reply within 48 hours, Monday to Friday. If it's
             urgent, the fastest path is{" "}
             <a
-              href={`mailto:${"hello@akinola.dev"}`}
+              href={`mailto:${"akinolavictor50@gmail.com"}`}
               className="text-[var(--text-primary)] underline-offset-4 hover:text-[var(--accent)] hover:underline"
             >
-              {"hello@akinola.dev"}
+              {"akinolavictor50@gmail.com"}
             </a>
             .
           </p>
@@ -211,7 +226,7 @@ export default function ContactForm() {
               role={status === "error" ? "alert" : undefined}
             >
               {status === "error"
-                ? "Something went wrong. Try again or email directly."
+                ? serverError || "Something went wrong. Try again or email directly."
                 : "No spam. No newsletter. Just a reply."}
             </p>
 
