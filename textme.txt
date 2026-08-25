@@ -37,3 +37,12 @@ email: akinolavictor50@gmail.com
 
 
 
+Let's assume you're a human or an agent that wants to create this website from scratch page by page
+check through the entire project and write me a really complete, comprehensive and detailed prompt to help me build this project
+from bottom up, you are free to make any assumption as necessary.
+
+create a folder called prompts, and save the prompt for each page as a [pagename].txt file in the folder
+at the bottom of each prompt, you can write a list of assumptions you made to generate the full prompt
+
+
+
